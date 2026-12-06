@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Интегра Групп — Presale & Delivery OS v2.5</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden flex items-center justify-between bg-slate-900 text-white px-4 py-3 sticky top-0 z-30 shadow-md">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-sm tracking-tight">ИГ</div>
+      <div>
+        <div class="font-bold text-sm leading-tight tracking-wide">ИНТЕГРА ГРУПП</div>
+        <div class="text-[11px] text-slate-400">Presale & Delivery OS v2.5</div>
+      </div>
+    </div>
+    <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition" aria-label="Открыть меню">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- Mobile Backdrop -->
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/60 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+  <div class="min-h-screen flex">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-slate-900 text-slate-200 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 ease-out shrink-0">
+      <div>
+        <!-- Brand -->
+        <div class="p-5 border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-base shadow-lg shadow-indigo-900/40">
+              ИГ
+            </div>
+            <div>
+              <h1 class="font-bold text-white text-base tracking-wide leading-tight">ИНТЕГРА ГРУПП</h1>
+              <p class="text-xs text-slate-400 mt-0.5">Presale & Delivery OS v2.5</p>
+            </div>
+          </div>
+          <div class="mt-4 px-3 py-2 rounded-lg bg-slate-800/80 border border-slate-700/80 flex items-center gap-2">
+            <span class="relative flex h-2 w-2 shrink-0">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span class="text-[11px] font-medium text-emerald-300 truncate">PROD · 1C / PLM / ВК СД: Online</span>
+          </div>
+        </div>
+
+        <!-- Nav Items -->
+        <nav class="p-3 space-y-1.5" aria-label="Навигация">
+          <button data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-left bg-indigo-600 text-white shadow-sm cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" />
+            </svg>
+            <span>Дашборд и SLA</span>
+          </button>
+
+          <button data-tab="ai-audit" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-left text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span class="flex-1">AI-аудит ТЗ + ENOVIA</span>
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">v2.5</span>
+          </button>
+
+          <button data-tab="kks" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-left text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+            </svg>
+            <span class="flex-1">Справочник KKS</span>
+            <span class="text-[11px] text-slate-400 font-mono">3 240</span>
+          </button>
+
+          <button data-tab="architecture" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-left text-slate-300 hover:bg-slate-800 hover:text-white cursor-pointer">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+            <span>Архитектура и API</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Profile Footer -->
+      <div class="p-4 border-t border-slate-800">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs font-semibold border border-slate-600">
+            PM
+          </div>
+          <div class="min-w-0">
+            <div class="text-sm font-medium text-white truncate">Руководитель проектов</div>
+            <div class="text-xs text-slate-400 truncate">Technical PM · Отдел пресейла</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1440px] mx-auto w-full">
+
+      <!-- ===================================================================== -->
+      <!-- TAB 1: ДАШБОРД И SLA                                                  -->
+      <!-- ===================================================================== -->
+      <section id="tab-dashboard" class="tab-content space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Дашборд и контроль SLA</h2>
+            <p class="text-sm text-slate-500 mt-1">Управление контрактами АЭС, стейт-машина ВК СД, стандарты НП-090-11 / МАГАТЭ GS-R-3 и контроль штрафов (0,6%/день)</p>
+          </div>
+          <button id="open-new-tender-btn" class="inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>+ Новый тендер</span>
+          </button>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Активные контракты</span>
+              <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">223-ФЗ / Экспорт</span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span id="kpi-total-sum" class="text-2xl font-bold text-slate-900">0 млн ₽</span>
+            </div>
+            <p id="kpi-total-count" class="text-xs text-slate-500 mt-2">0 контрактов в портфеле</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Риск штрафов (0,6%/день)</span>
+              <span class="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-full">Критич. лоты</span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span id="kpi-penalty-risk" class="text-2xl font-bold text-rose-600">0 ₽</span>
+              <span class="text-xs text-slate-500">/ день</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">По лотам с флагом эскалации УНС</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Статус ВК СД (в доработке)</span>
+              <span class="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">SLA трекер</span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span id="kpi-vksd-rework" class="text-2xl font-bold text-slate-900">0</span>
+              <span class="text-sm text-slate-500">пакета СД</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">Требуют снятия замечаний контролёра</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-500 uppercase tracking-wider">Экономия пресейла (AI)</span>
+              <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">Ускорение 8x</span>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="text-2xl font-bold text-slate-900">24ч → 3ч</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">Разбор ТЗ 700+ стр. и Pre-flight ENOVIA</p>
+          </div>
+        </div>
+
+        <!-- Filters & Table Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div>
+              <h3 class="text-base font-semibold text-slate-900">Реестр контрактов АЭС и стейт-машина ВК СД</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Кликните по строке контракта для управления статусом ВК СД и просмотра эскалации</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- Risk Filter -->
+              <div class="inline-flex rounded-xl bg-slate-100 p-1" role="group">
+                <button data-risk-filter="all" class="risk-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg bg-white text-slate-900 shadow-xs transition cursor-pointer">Все</button>
+                <button data-risk-filter="critical" class="risk-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">Критический риск</button>
+                <button data-risk-filter="active" class="risk-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">В работе</button>
+                <button data-risk-filter="closed" class="risk-filter-btn px-3 py-1.5 text-xs font-medium rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">Закрыто</button>
+              </div>
+              <!-- Standard Filter -->
+              <select id="dash-standard-filter" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="all">Стандарт: Все</option>
+                <option value="НП-090-11">НП-090-11 (РФ)</option>
+                <option value="МАГАТЭ GS-R-3">МАГАТЭ GS-R-3</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                  <th class="py-3.5 px-5">Контракт / Объект</th>
+                  <th class="py-3.5 px-4">Класс / Стандарт</th>
+                  <th class="py-3.5 px-4">Статус ВК СД</th>
+                  <th class="py-3.5 px-4">Дедлайн / Риск штрафа (0,6%/д)</th>
+                  <th class="py-3.5 px-5 text-right">Флаг эскалации</th>
+                </tr>
+              </thead>
+              <tbody id="contracts-tbody" class="divide-y divide-slate-100 text-sm">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 2: AI-АУДИТ ТЗ + ENOVIA PRE-FLIGHT                                -->
+      <!-- ===================================================================== -->
+      <section id="tab-ai-audit" class="tab-content hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">AI-аудит ТЗ + ENOVIA Pre-flight Валидатор</h2>
+            <p class="text-sm text-slate-500 mt-1">Очередь Celery/Redis для разбора спецификаций, Human-in-the-loop проверка (&lt;85%) и строгая валидация метаданных PLM</p>
+          </div>
+          <button id="export-csv-btn" disabled class="inline-flex items-center justify-center gap-2 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-sm font-medium px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>Экспорт матрицы (CSV)</span>
+          </button>
+        </div>
+
+        <!-- Top Grid: AI Spec Auditor -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Input Panel -->
+          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+            <h3 class="text-sm font-semibold text-slate-900">1. Входной фрагмент технического задания</h3>
+
+            <div class="space-y-2">
+              <button id="preset-kursk" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition text-xs text-slate-700 font-medium flex items-center justify-between gap-2 cursor-pointer">
+                <span>Пресет 1: Курская АЭС-2 (НП-090-11, 2 класс)</span>
+                <span class="text-indigo-600 shrink-0">→</span>
+              </button>
+              <button id="preset-paks" class="w-full text-left px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition text-xs text-slate-700 font-medium flex items-center justify-between gap-2 cursor-pointer">
+                <span>Пресет 2: АЭС Пакш II (МАГАТЭ GS-R-3, QA2)</span>
+                <span class="text-indigo-600 shrink-0">→</span>
+              </button>
+            </div>
+
+            <textarea id="tz-input" rows="8" placeholder="Выберите пресет выше или вставьте текст ТЗ..." class="w-full rounded-xl border border-slate-300 bg-slate-50/50 p-3.5 text-xs text-slate-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition resize-y"></textarea>
+
+            <button id="run-ai-btn" class="w-full inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span>Запустить AI-аудит (Celery Queue)</span>
+            </button>
+
+            <!-- Celery Queue Progress -->
+            <div id="celery-progress-box" class="hidden rounded-xl bg-slate-900 text-slate-100 p-4 space-y-2.5">
+              <div class="flex items-center justify-between text-xs">
+                <span id="celery-stage-label" class="font-medium text-indigo-300">Постановка в Redis...</span>
+                <span id="celery-percent" class="font-mono text-slate-400">0%</span>
+              </div>
+              <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                <div id="celery-bar" class="bg-indigo-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="text-[11px] font-mono text-slate-400">task_id: <span id="celery-task-id">clry-7a91e4</span> · queue: llm_spec_audit</div>
+            </div>
+          </div>
+
+          <!-- Results Panel -->
+          <div class="lg:col-span-7">
+            <div id="ai-empty-state" class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+              <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h4 class="text-sm font-semibold text-slate-800">Ожидание запуска Celery-воркера</h4>
+              <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Выберите Пресет 1 или Пресет 2 и нажмите «Запустить AI-аудит». Строки с Confidence &lt; 85% будут подсвечены для ручной верификации (Human-in-the-loop).</p>
+            </div>
+
+            <div id="ai-results-container" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+              <div class="p-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-semibold text-slate-900">Извлечённые требования и сверка KKS</h3>
+                  <p id="ai-classification-meta" class="text-xs text-slate-500 mt-0.5"></p>
+                </div>
+                <span class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Offline RAG Engine</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                      <th class="py-3 px-4">Требование / Арматура</th>
+                      <th class="py-3 px-3">KKS-код</th>
+                      <th class="py-3 px-3">Confidence</th>
+                      <th class="py-3 px-4 text-right">Статус проверки</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ai-valves-tbody" class="divide-y divide-slate-100 text-xs">
+                    <!-- Rendered by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Panel: ENOVIA Pre-flight Validator -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-slate-50/70">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-base font-bold text-slate-900">ENOVIA Pre-flight Валидатор</h3>
+                <span id="enovia-overall-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 border border-rose-200">Ошибка валидации</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Проверка комплектности пакета верификации и жёстких правил форматирования метаданных перед выгрузкой в PLM-каталог</p>
+            </div>
+            <button id="enovia-autofix-btn" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Авто-исправление (Auto-fix)</span>
+            </button>
+          </div>
+
+          <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Left: 5 Mandatory Document Types Checklist -->
+            <div class="lg:col-span-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Комплектность пакета (5 обязательных типов)</h4>
+                <span id="enovia-docs-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">3 / 5</span>
+              </div>
+              <div class="space-y-2">
+                <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" class="enovia-doc-cb w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" checked />
+                  <span class="text-xs font-medium text-slate-800">1. Технические условия (ТУ)</span>
+                </label>
+                <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" class="enovia-doc-cb w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" checked />
+                  <span class="text-xs font-medium text-slate-800">2. Лицензия с условиями действия</span>
+                </label>
+                <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" class="enovia-doc-cb w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" checked />
+                  <span class="text-xs font-medium text-slate-800">3. Сертификат соответствия</span>
+                </label>
+                <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" class="enovia-doc-cb w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span class="text-xs font-medium text-slate-800">4. Руководство по эксплуатации (РЭ)</span>
+                </label>
+                <label class="flex items-center gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer">
+                  <input type="checkbox" class="enovia-doc-cb w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span class="text-xs font-medium text-slate-800">5. 3D-модель оборудования (STEP/IGES)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Right: Metadata Validators -->
+            <div class="lg:col-span-7 space-y-4">
+              <!-- License Description -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="enovia-desc" class="text-xs font-semibold text-slate-700">Описание лицензии (макс. 800 симв., без переносов \n, только «ёлочки»)</label>
+                  <span id="enovia-desc-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full"></span>
+                </div>
+                <textarea id="enovia-desc" rows="4" class="w-full rounded-xl border border-slate-300 p-3 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">Лицензия на право изготовления оборудования для "Курская АЭС-2" (2 класс безопасности).
+Условия действия: задвижки клиновые и затворы дисковые по ТУ "Интегра-2026".</textarea>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                  <div id="enovia-desc-errors" class="text-rose-600 font-medium"></div>
+                  <div id="enovia-char-count" class="text-slate-500 font-mono">0 / 800</div>
+                </div>
+              </div>
+
+              <!-- Filename Mask -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="enovia-filename" class="text-xs font-semibold text-slate-700">Имя файла (строгая маска регномера без даты, например ДО-12-101-1363.pdf)</label>
+                  <span id="enovia-file-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full"></span>
+                </div>
+                <input id="enovia-filename" type="text" value="ДО-12-101-1363_от_14.05.2026.pdf" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <div id="enovia-file-errors" class="text-[11px] text-rose-600 font-medium"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 3: СПРАВОЧНИК KKS                                                 -->
+      <!-- ===================================================================== -->
+      <section id="tab-kks" class="tab-content hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Справочник номенклатуры KKS</h2>
+          <p class="text-sm text-slate-500 mt-1">Каталог трубопроводной арматуры для российских (НП-090-11) и зарубежных (МАГАТЭ GS-R-3) проектов АЭС</p>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5 relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="kks-search" type="text" placeholder="Поиск по KKS-коду, наименованию, Ду/Ру..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <select id="kks-type-filter" class="md:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Тип: Все</option>
+            <option value="Задвижка">Задвижка</option>
+            <option value="Затвор дисковый">Затвор дисковый</option>
+            <option value="Клапан обратный">Клапан обратный</option>
+          </select>
+          <select id="kks-loc-filter" class="md:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">ПП РФ № 719: Все</option>
+            <option value="Да">ПП РФ № 719: Да</option>
+            <option value="Нет">ПП РФ № 719: Нет</option>
+          </select>
+          <select id="kks-std-filter" class="md:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium text-slate-700 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Стандарт проекта: Все</option>
+            <option value="НП-090-11 РФ">НП-090-11 РФ</option>
+            <option value="МАГАТЭ GS-R-3">МАГАТЭ GS-R-3</option>
+          </select>
+        </div>
+
+        <!-- KKS Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
+                  <th class="py-3.5 px-4">KKS-код</th>
+                  <th class="py-3.5 px-4">Наименование</th>
+                  <th class="py-3.5 px-3">Ду / Ру</th>
+                  <th class="py-3.5 px-3">Класс / Категория</th>
+                  <th class="py-3.5 px-3">ПП РФ № 719</th>
+                  <th class="py-3.5 px-4 text-right">Стандарт проекта</th>
+                </tr>
+              </thead>
+              <tbody id="kks-tbody" class="divide-y divide-slate-100 text-sm">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 4: АРХИТЕКТУРА И API (MINI-SWAGGER)                               -->
+      <!-- ===================================================================== -->
+      <section id="tab-architecture" class="tab-content hidden space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Архитектура и REST API (Mini-Swagger)</h2>
+          <p class="text-sm text-slate-500 mt-1">Интерактивная спецификация OpenAPI 3.1 для FastAPI-бэкенда платформы (Python + FastAPI + PostgreSQL + Redis/Celery)</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50/70">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold">OAS 3.1</span>
+              <span class="text-sm font-bold text-slate-900">Integra Presale & Delivery API</span>
+              <span class="text-xs font-mono text-slate-500">v2.5.0</span>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-white text-slate-700 border border-slate-200">Base URL: /api/v1</span>
+          </div>
+
+          <div class="divide-y divide-slate-200">
+            <!-- Endpoint 1 -->
+            <div class="p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 font-mono">POST</span>
+                  <code class="text-sm font-semibold text-slate-900">/api/v1/ai/audit-spec</code>
+                  <span class="text-xs text-slate-500 hidden sm:inline">— Постановка ТЗ в Celery-очередь на LLM-аудит</span>
+                </div>
+                <button data-endpoint="audit-spec" class="try-api-btn px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition cursor-pointer">Try it out</button>
+              </div>
+              <div id="api-res-audit-spec" class="hidden rounded-xl bg-slate-950 text-emerald-300 p-4 font-mono text-xs overflow-x-auto"></div>
+            </div>
+
+            <!-- Endpoint 2 -->
+            <div class="p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 font-mono">POST</span>
+                  <code class="text-sm font-semibold text-slate-900">/api/v1/enovia/preflight-validate</code>
+                  <span class="text-xs text-slate-500 hidden sm:inline">— Проверка метаданных и комплектности пакета ENOVIA</span>
+                </div>
+                <button data-endpoint="preflight" class="try-api-btn px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition cursor-pointer">Try it out</button>
+              </div>
+              <div id="api-res-preflight" class="hidden rounded-xl bg-slate-950 text-emerald-300 p-4 font-mono text-xs overflow-x-auto"></div>
+            </div>
+
+            <!-- Endpoint 3 -->
+            <div class="p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 font-mono">GET</span>
+                  <code class="text-sm font-semibold text-slate-900">/api/v1/contracts/{id}/vk-sd-status</code>
+                  <span class="text-xs text-slate-500 hidden sm:inline">— Статус стейт-машины ВК СД и флаг эскалации УНС</span>
+                </div>
+                <button data-endpoint="vksd" class="try-api-btn px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition cursor-pointer">Try it out</button>
+              </div>
+              <div id="api-res-vksd" class="hidden rounded-xl bg-slate-950 text-emerald-300 p-4 font-mono text-xs overflow-x-auto"></div>
+            </div>
+
+            <!-- Endpoint 4 -->
+            <div class="p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-100 text-indigo-800 font-mono">GET</span>
+                  <code class="text-sm font-semibold text-slate-900">/api/v1/kks/search</code>
+                  <span class="text-xs text-slate-500 hidden sm:inline">— Поиск позиций KKS по стандарту и локализации ПП РФ № 719</span>
+                </div>
+                <button data-endpoint="kks" class="try-api-btn px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition cursor-pointer">Try it out</button>
+              </div>
+              <div id="api-res-kks" class="hidden rounded-xl bg-slate-950 text-emerald-300 p-4 font-mono text-xs overflow-x-auto"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 1: CONTRACT DETAILS & ВК СД STATE-MACHINE                           -->
+  <!-- ========================================================================= -->
+  <div id="contract-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <div id="modal-lot" class="text-xs font-mono text-slate-500"></div>
+          <h3 id="modal-object" class="text-lg font-bold text-slate-900"></h3>
+        </div>
+        <button id="close-contract-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 space-y-5 text-sm">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button id="close-contract-modal-btn" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition cursor-pointer">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL 2: NEW TENDER                                                       -->
+  <!-- ========================================================================= -->
+  <div id="new-tender-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 class="text-base font-bold text-slate-900">Добавить новый тендер</h3>
+        <button id="close-new-tender-modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="new-tender-form" class="p-6 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">№ контракта / лота</label>
+          <input id="nt-lot" type="text" required placeholder="Например, 32615091204" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Объект (АЭС)</label>
+          <input id="nt-object" type="text" required placeholder="Например, Смоленская АЭС-2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Сумма (млн ₽)</label>
+            <input id="nt-amount" type="number" min="5" max="500" step="0.5" required value="82" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Дней до вехи</label>
+            <input id="nt-days" type="number" min="1" max="120" required value="12" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Класс безопасности</label>
+            <select id="nt-class" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+              <option value="2">2 класс</option>
+              <option value="3">3 класс</option>
+              <option value="4">4 класс</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-700 mb-1">Стандарт</label>
+            <select id="nt-standard" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+              <option value="НП-090-11">НП-090-11 (РФ)</option>
+              <option value="МАГАТЭ GS-R-3">МАГАТЭ GS-R-3</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 mb-1">Статус ВК СД</label>
+          <select id="nt-vksd" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 text-xs">
+            <option value="Черновик">Черновик</option>
+            <option value="На рассмотрении">На рассмотрении</option>
+            <option value="Доработка СД">Доработка СД</option>
+            <option value="Согласовано">Согласовано</option>
+          </select>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" id="cancel-new-tender-btn" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-medium transition cursor-pointer">Отмена</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium transition cursor-pointer">Создать контракт</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA MODELS (100% OFFLINE, NDA-SAFE)
+    // =========================================================================
+    let contracts = [
+      {
+        id: 101,
+        lot: '32614209104',
+        object: 'Курская АЭС-2 (Блок №1)',
+        amountMln: 112.5,
+        safetyClass: 2,
+        category: '2ОК',
+        standard: 'НП-090-11',
+        vksdStatus: 'Доработка СД',
+        daysLeft: 4,
+        riskGroup: 'critical',
+        escalation: true
+      },
+      {
+        id: 102,
+        lot: '32614310552',
+        object: 'Ленинградская АЭС-2',
+        amountMln: 94.2,
+        safetyClass: 2,
+        category: '2ОК',
+        standard: 'НП-090-11',
+        vksdStatus: 'Доработка СД',
+        daysLeft: 6,
+        riskGroup: 'critical',
+        escalation: true
+      },
+      {
+        id: 103,
+        lot: 'INT-AKK-2026-08',
+        object: 'АЭС Аккую (Блок №2)',
+        amountMln: 118.0,
+        safetyClass: 2,
+        category: 'QA2',
+        standard: 'МАГАТЭ GS-R-3',
+        vksdStatus: 'На рассмотрении',
+        daysLeft: 19,
+        riskGroup: 'active',
+        escalation: false
+      },
+      {
+        id: 104,
+        lot: 'INT-PKS-2026-14',
+        object: 'АЭС Пакш II',
+        amountMln: 86.4,
+        safetyClass: 2,
+        category: 'QA2',
+        standard: 'МАГАТЭ GS-R-3',
+        vksdStatus: 'Черновик',
+        daysLeft: 25,
+        riskGroup: 'active',
+        escalation: false
+      },
+      {
+        id: 105,
+        lot: '32614188420',
+        object: 'Балаковская АЭС',
+        amountMln: 78.0,
+        safetyClass: 3,
+        category: '3ОК',
+        standard: 'НП-090-11',
+        vksdStatus: 'Согласовано',
+        daysLeft: 0,
+        riskGroup: 'closed',
+        escalation: false
+      }
+    ];
+
+    const kksCatalog = [
+      { code: '10LAA10AA001', name: 'Задвижка клиновая с электроприводом', type: 'Задвижка', dn: 'Ду 300 / Ру 16,0', safety: '2 класс · 2ОК', pp719: 'Да', standard: 'НП-090-11 РФ' },
+      { code: '10LAA10AA004', name: 'Задвижка клиновая герметичная', type: 'Задвижка', dn: 'Ду 200 / Ру 10,0', safety: '2 класс · 2ОК', pp719: 'Да', standard: 'НП-090-11 РФ' },
+      { code: '20JND20AA005', name: 'Клапан обратный поворотный безударный', type: 'Клапан обратный', dn: 'Ду 250 / Ру 6,3', safety: '2 класс · QA2', pp719: 'Нет', standard: 'МАГАТЭ GS-R-3' },
+      { code: '10QJA30AA102', name: 'Затвор дисковый с двойным эксцентриситетом', type: 'Затвор дисковый', dn: 'Ду 600 / Ру 2,5', safety: '3 класс · 3ОК', pp719: 'Да', standard: 'НП-090-11 РФ' },
+      { code: '30JNA10AA019', name: 'Клапан обратный подъемный высокого давления', type: 'Клапан обратный', dn: 'Ду 100 / Ру 16,0', safety: '1 класс · QA1', pp719: 'Нет', standard: 'МАГАТЭ GS-R-3' },
+      { code: '10PGB40AA008', name: 'Затвор дисковый системы пожаротушения', type: 'Затвор дисковый', dn: 'Ду 400 / Ру 1,6', safety: '4 класс · 4ОК', pp719: 'Да', standard: 'НП-090-11 РФ' },
+      { code: '20LBA15AA022', name: 'Задвижка магистральная экспортного исполнения', type: 'Задвижка', dn: 'Ду 500 / Ру 6,3', safety: '3 класс · QA3', pp719: 'Да', standard: 'МАГАТЭ GS-R-3' },
+      { code: '40KBA10AA011', name: 'Клапан обратный общепромышленный', type: 'Клапан обратный', dn: 'Ду 150 / Ру 4,0', safety: '4 класс · QNC', pp719: 'Да', standard: 'МАГАТЭ GS-R-3' }
+    ];
+
+    const tzPresets = {
+      kursk: {
+        text: `ТЕХНИЧЕСКОЕ ЗАДАНИЕ (Курская АЭС-2, Энергоблок №1 · Стандарт НП-090-11)
+1. Задвижка клиновая с электроприводом, Ду 300, Ру 16,0 МПа, 2 класс безопасности (2ОК), сталь 08Х18Н10Т. KKS: 10LAA10AA001.
+2. Задвижка клиновая герметичная, Ду 200, Ру 10,0 МПа, 2 класс безопасности (2ОК), борный раствор. KKS: 10LAA10AA004.
+3. Затвор дисковый, Ду 600, Ру 2,5 МПа (скан приложения №4, марка стали нечитаема, требуется проверка КД). KKS: 10QJA30AA102.
+Требования: локализация ПП РФ № 719, прохождение ВК СД, штраф за просрочку 0,6%/день.`,
+        meta: 'Классификация: НП-090-11 РФ · 2 класс безопасности (2ОК) · 3 позиции',
+        rows: [
+          { req: 'Задвижка клиновая с электроприводом (Ду 300 / Ру 16,0, 08Х18Н10Т)', kks: '10LAA10AA001', confidence: 96, verified: true },
+          { req: 'Задвижка клиновая герметичная (Ду 200 / Ру 10,0, борный раствор)', kks: '10LAA10AA004', confidence: 92, verified: true },
+          { req: 'Затвор дисковый (Ду 600 / Ру 2,5, скан приложения №4 — марка стали неясна)', kks: '10QJA30AA102', confidence: 71, verified: false }
+        ]
+      },
+      paks: {
+        text: `ТЕХНИЧЕСКОЕ ЗАДАНИЕ (АЭС Пакш II · Стандарт МАГАТЭ GS-R-3 / 50-C/SG-Q)
+1. Клапан обратный поворотный безударный, Ду 250, Ру 6,3 МПа, категория качества QA2, сталь 12Х18Н10Т. KKS: 20JND20AA005.
+2. Клапан обратный подъемный высокого давления, Ду 100, Ру 16,0 МПа, QA1 (требуется уточнение сертификации по нормам МАГАТЭ). KKS: 30JNA10AA019.
+3. Задвижка магистральная экспортного исполнения, Ду 500, Ру 6,3 МПа, QA3. KKS: 20LBA15AA022.`,
+        meta: 'Классификация: МАГАТЭ GS-R-3 · Категории QA1–QA3 · 3 позиции',
+        rows: [
+          { req: 'Клапан обратный поворотный безударный (Ду 250 / Ру 6,3, QA2)', kks: '20JND20AA005', confidence: 94, verified: true },
+          { req: 'Клапан обратный подъемный (Ду 100 / Ру 16,0, QA1 — расхождение сертификата)', kks: '30JNA10AA019', confidence: 78, verified: false },
+          { req: 'Задвижка магистральная экспортная (Ду 500 / Ру 6,3, QA3)', kks: '20LBA15AA022', confidence: 91, verified: true }
+        ]
+      }
+    };
+
+    let dashRiskFilter = 'all';
+    let dashStandardFilter = 'all';
+    let currentAuditRows = null;
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function formatRub(val) {
+      return new Intl.NumberFormat('ru-RU').format(Math.round(val)) + ' ₽';
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const styles = {
+        info: 'bg-slate-900 text-white border-slate-700',
+        success: 'bg-emerald-900 text-emerald-50 border-emerald-700',
+        warn: 'bg-amber-900 text-amber-50 border-amber-700'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-medium transition-all duration-200 ${styles[type] || styles.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 250);
+      }, 3000);
+    }
+
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+
+    function closeMobileMenu() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    });
+    backdrop.addEventListener('click', closeMobileMenu);
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        navButtons.forEach(b => {
+          b.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+          b.classList.add('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+        });
+        btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+        btn.classList.remove('text-slate-300', 'hover:bg-slate-800', 'hover:text-white');
+
+        tabContents.forEach(sec => sec.classList.add('hidden'));
+        document.getElementById(`tab-${target}`).classList.remove('hidden');
+        closeMobileMenu();
+      });
+    });
+
+    // =========================================================================
+    // TAB 1: DASHBOARD & SLA
+    // =========================================================================
+    function getVksdBadge(status) {
+      const map = {
+        'Согласовано': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        'Доработка СД': 'bg-rose-50 text-rose-700 border-rose-200',
+        'На рассмотрении': 'bg-amber-50 text-amber-800 border-amber-200',
+        'Черновик': 'bg-slate-100 text-slate-600 border-slate-200'
+      };
+      return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold border ${map[status] || map['Черновик']}">${status}</span>`;
+    }
+
+    function renderDashboard() {
+      // Update KPIs
+      const activeContracts = contracts.filter(c => c.riskGroup !== 'closed');
+      const totalSum = activeContracts.reduce((acc, c) => acc + c.amountMln, 0);
+      const dailyPenaltySum = contracts
+        .filter(c => c.escalation)
+        .reduce((acc, c) => acc + c.amountMln * 1_000_000 * 0.006, 0);
+      const reworkCount = contracts.filter(c => c.vksdStatus === 'Доработка СД').length;
+
+      document.getElementById('kpi-total-sum').textContent = `${totalSum.toFixed(1)} млн ₽`;
+      document.getElementById('kpi-total-count').textContent = `${activeContracts.length} активных контрактов в портфеле`;
+      document.getElementById('kpi-penalty-risk').textContent = formatRub(dailyPenaltySum);
+      document.getElementById('kpi-vksd-rework').textContent = reworkCount;
+
+      // Filter Table
+      const filtered = contracts.filter(c => {
+        const matchRisk = dashRiskFilter === 'all' || c.riskGroup === dashRiskFilter;
+        const matchStd = dashStandardFilter === 'all' || c.standard === dashStandardFilter;
+        return matchRisk && matchStd;
+      });
+
+      const tbody = document.getElementById('contracts-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-500">Контракты по выбранным фильтрам не найдены</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(c => {
+        const dailyPenalty = c.amountMln * 1_000_000 * 0.006;
+        const escalationBadge = c.escalation
+          ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800 border border-rose-300"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>Эскалация УНС / Письмо ЗГД</span>`
+          : `<span class="text-xs text-slate-400">В штатном режиме</span>`;
+
+        const deadlineText = c.riskGroup === 'closed'
+          ? `<span class="text-emerald-700 font-medium">Этап закрыт</span>`
+          : `<span class="${c.daysLeft <= 7 ? 'text-rose-600 font-semibold' : 'text-slate-800 font-medium'}">${c.daysLeft} дн.</span> <span class="text-slate-400">·</span> <span class="font-mono text-xs text-slate-600">${formatRub(dailyPenalty)}/д</span>`;
+
+        return `
+          <tr data-id="${c.id}" class="contract-row hover:bg-indigo-50/40 cursor-pointer transition">
+            <td class="py-3.5 px-5">
+              <div class="font-semibold text-slate-900">${c.object}</div>
+              <div class="text-xs text-slate-500 font-mono mt-0.5">${c.lot} · ${c.amountMln.toFixed(1)} млн ₽</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">${c.safetyClass} класс · ${c.category} · ${c.standard}</span>
+            </td>
+            <td class="py-3.5 px-4">${getVksdBadge(c.vksdStatus)}</td>
+            <td class="py-3.5 px-4 text-xs">${deadlineText}</td>
+            <td class="py-3.5 px-5 text-right">${escalationBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.contract-row').forEach(row => {
+        row.addEventListener('click', () => {
+          const id = Number(row.getAttribute('data-id'));
+          const item = contracts.find(x => x.id === id);
+          if (item) openContractModal(item);
+        });
+      });
+    }
+
+    document.querySelectorAll('.risk-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dashRiskFilter = btn.getAttribute('data-risk-filter');
+        document.querySelectorAll('.risk-filter-btn').forEach(b => {
+          b.classList.remove('bg-white', 'text-slate-900', 'shadow-xs');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('bg-white', 'text-slate-900', 'shadow-xs');
+        btn.classList.remove('text-slate-600');
+        renderDashboard();
+      });
+    });
+
+    document.getElementById('dash-standard-filter').addEventListener('change', (e) => {
+      dashStandardFilter = e.target.value;
+      renderDashboard();
+    });
+
+    // Contract Detail Modal & ВК СД State-Machine
+    const contractModal = document.getElementById('contract-modal');
+    function openContractModal(item) {
+      const dailyPenalty = item.amountMln * 1_000_000 * 0.006;
+      const steps = ['Заявитель', 'Рук. контролёра', 'Контролёр / Эксперт', 'ВК продукции'];
+      let activeStep = 0;
+      if (item.vksdStatus === 'На рассмотрении') activeStep = 1;
+      if (item.vksdStatus === 'Доработка СД') activeStep = 2;
+      if (item.vksdStatus === 'Согласовано') activeStep = 3;
+
+      document.getElementById('modal-lot').textContent = `Контракт № ${item.lot} · ${item.safetyClass} класс · ${item.category} · ${item.standard}`;
+      document.getElementById('modal-object').textContent = item.object;
+
+      const stepperHtml = steps.map((label, idx) => {
+        const isDone = idx < activeStep || (idx === 3 && item.vksdStatus === 'Согласовано');
+        const isCurrent = idx === activeStep && item.vksdStatus !== 'Согласовано';
+        const isRework = isCurrent && item.vksdStatus === 'Доработка СД';
+        let circleClass = 'bg-slate-200 text-slate-500';
+        if (isDone) circleClass = 'bg-emerald-600 text-white';
+        else if (isRework) circleClass = 'bg-rose-600 text-white ring-4 ring-rose-100';
+        else if (isCurrent) circleClass = 'bg-indigo-600 text-white ring-4 ring-indigo-100';
+
+        return `
+          <div class="flex-1 flex flex-col items-center text-center">
+            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ${circleClass}">${isDone ? '✓' : idx + 1}</div>
+            <span class="text-[11px] font-medium mt-1.5 ${isRework ? 'text-rose-700 font-semibold' : 'text-slate-700'}">${label}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] text-slate-500 uppercase">Сумма контракта</div>
+            <div class="text-base font-bold text-slate-900 mt-0.5">${item.amountMln.toFixed(1)} млн ₽</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200">
+            <div class="text-[11px] text-rose-600 uppercase">Штраф (0,6% / день)</div>
+            <div class="text-base font-bold text-rose-700 mt-0.5">${formatRub(dailyPenalty)}</div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-700 uppercase tracking-wider">Стейт-машина ВК СД</span>
+            ${getVksdBadge(item.vksdStatus)}
+          </div>
+          <div class="flex items-start justify-between gap-2 pt-1">${stepperHtml}</div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl border border-indigo-200 bg-indigo-50/40">
+          <div>
+            <div class="text-xs font-semibold text-slate-900">Изменить статус ВК СД</div>
+            <div class="text-[11px] text-slate-500">Обновляет стейт-машину и пересчитывает флаг эскалации УНС</div>
+          </div>
+          <select id="modal-vksd-select" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="Черновик" ${item.vksdStatus === 'Черновик' ? 'selected' : ''}>Черновик</option>
+            <option value="На рассмотрении" ${item.vksdStatus === 'На рассмотрении' ? 'selected' : ''}>На рассмотрении</option>
+            <option value="Доработка СД" ${item.vksdStatus === 'Доработка СД' ? 'selected' : ''}>Доработка СД</option>
+            <option value="Согласовано" ${item.vksdStatus === 'Согласовано' ? 'selected' : ''}>Согласовано</option>
+          </select>
+        </div>
+      `;
+
+      document.getElementById('modal-vksd-select').addEventListener('change', (e) => {
+        const newStatus = e.target.value;
+        item.vksdStatus = newStatus;
+        if (newStatus === 'Согласовано') {
+          item.riskGroup = 'closed';
+          item.escalation = false;
+        } else if (newStatus === 'Доработка СД' && item.safetyClass <= 2) {
+          item.riskGroup = 'critical';
+          item.escalation = true;
+        } else {
+          item.riskGroup = item.daysLeft <= 7 ? 'critical' : 'active';
+          item.escalation = item.safetyClass <= 2 && item.daysLeft <= 7;
+        }
+        renderDashboard();
+        openContractModal(item);
+        showToast(`Статус ВК СД обновлён: ${newStatus}`, 'success');
+      });
+
+      contractModal.classList.remove('hidden');
+      contractModal.classList.add('flex');
+    }
+
+    function closeContractModal() {
+      contractModal.classList.add('hidden');
+      contractModal.classList.remove('flex');
+    }
+    document.getElementById('close-contract-modal').addEventListener('click', closeContractModal);
+    document.getElementById('close-contract-modal-btn').addEventListener('click', closeContractModal);
+
+    // New Tender Modal
+    const newTenderModal = document.getElementById('new-tender-modal');
+    function closeNewTenderModal() {
+      newTenderModal.classList.add('hidden');
+      newTenderModal.classList.remove('flex');
+    }
+    document.getElementById('open-new-tender-btn').addEventListener('click', () => {
+      newTenderModal.classList.remove('hidden');
+      newTenderModal.classList.add('flex');
+    });
+    document.getElementById('close-new-tender-modal').addEventListener('click', closeNewTenderModal);
+    document.getElementById('cancel-new-tender-btn').addEventListener('click', closeNewTenderModal);
+
+    document.getElementById('new-tender-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const lot = document.getElementById('nt-lot').value.trim();
+      const object = document.getElementById('nt-object').value.trim();
+      const amountMln = parseFloat(document.getElementById('nt-amount').value);
+      const daysLeft = parseInt(document.getElementById('nt-days').value, 10);
+      const safetyClass = parseInt(document.getElementById('nt-class').value, 10);
+      const standard = document.getElementById('nt-standard').value;
+      const vksdStatus = document.getElementById('nt-vksd').value;
+
+      const category = standard === 'НП-090-11' ? `${safetyClass}ОК` : `QA${safetyClass}`;
+      const isEscalated = safetyClass <= 2 && (vksdStatus === 'Доработка СД' || daysLeft <= 7);
+      const riskGroup = vksdStatus === 'Согласовано' ? 'closed' : (isEscalated ? 'critical' : 'active');
+
+      contracts.unshift({
+        id: Date.now(),
+        lot,
+        object,
+        amountMln,
+        safetyClass,
+        category,
+        standard,
+        vksdStatus,
+        daysLeft,
+        riskGroup,
+        escalation: isEscalated
+      });
+
+      renderDashboard();
+      closeNewTenderModal();
+      e.target.reset();
+      showToast(`Контракт ${lot} добавлен в реестр`, 'success');
+    });
+
+    // =========================================================================
+    // TAB 2: AI-АУДИТ ТЗ + ENOVIA PRE-FLIGHT VALIDATOR
+    // =========================================================================
+    const tzInput = document.getElementById('tz-input');
+
+    document.getElementById('preset-kursk').addEventListener('click', () => {
+      tzInput.value = tzPresets.kursk.text;
+      showToast('Загружен Пресет 1: Курская АЭС-2 (НП-090-11)');
+    });
+
+    document.getElementById('preset-paks').addEventListener('click', () => {
+      tzInput.value = tzPresets.paks.text;
+      showToast('Загружен Пресет 2: АЭС Пакш II (МАГАТЭ GS-R-3)');
+    });
+
+    function renderAuditTable(rows, metaText) {
+      currentAuditRows = rows.map(r => ({ ...r }));
+      document.getElementById('ai-empty-state').classList.add('hidden');
+      document.getElementById('ai-results-container').classList.remove('hidden');
+      document.getElementById('export-csv-btn').disabled = false;
+      document.getElementById('ai-classification-meta').textContent = metaText;
+
+      const tbody = document.getElementById('ai-valves-tbody');
+      tbody.innerHTML = currentAuditRows.map((row, idx) => {
+        const lowConf = row.confidence < 85 && !row.verified;
+        const rowBg = lowConf ? 'bg-amber-50/80' : '';
+        const confBadge = row.confidence < 85
+          ? `<span class="px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-800 border border-amber-300">${row.confidence}%</span>`
+          : `<span class="px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200">${row.confidence}%</span>`;
+
+        const actionHtml = lowConf
+          ? `<button onclick="confirmHitl(${idx})" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-medium transition cursor-pointer">Human-in-the-loop: подтвердить вручную</button>`
+          : `<span class="text-emerald-700 font-semibold">✓ Подтверждено</span>`;
+
+        return `
+          <tr class="${rowBg}" id="audit-row-${idx}">
+            <td class="py-3 px-4 font-medium text-slate-900">${row.req}</td>
+            <td class="py-3 px-3 font-mono font-semibold text-indigo-700">${row.kks}</td>
+            <td class="py-3 px-3">${confBadge}</td>
+            <td class="py-3 px-4 text-right" id="audit-status-${idx}">${actionHtml}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.confirmHitl = function(idx) {
+      if (!currentAuditRows || !currentAuditRows[idx]) return;
+      currentAuditRows[idx].verified = true;
+      const tr = document.getElementById(`audit-row-${idx}`);
+      const cell = document.getElementById(`audit-status-${idx}`);
+      if (tr) tr.classList.remove('bg-amber-50/80');
+      if (cell) cell.innerHTML = `<span class="text-emerald-700 font-semibold">✓ Подтверждено вручную</span>`;
+      showToast('Позиция верифицирована аналитиком (Human-in-the-loop)', 'success');
+    };
+
+    document.getElementById('run-ai-btn').addEventListener('click', async () => {
+      const text = tzInput.value.trim();
+      if (!text) {
+        showToast('Сначала выберите пресет или вставьте текст ТЗ', 'warn');
+        return;
+      }
+
+      const btn = document.getElementById('run-ai-btn');
+      const box = document.getElementById('celery-progress-box');
+      const label = document.getElementById('celery-stage-label');
+      const pct = document.getElementById('celery-percent');
+      const bar = document.getElementById('celery-bar');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      box.classList.remove('hidden');
+      document.getElementById('celery-task-id').textContent = 'clry-' + Math.random().toString(16).slice(2, 8);
+
+      const stages = [
+        { p: 25, text: '1/4 · Парсинг PDF и нормализация таблиц...' },
+        { p: 50, text: '2/4 · Классификация НП-090-11 / МАГАТЭ GS-R-3...' },
+        { p: 75, text: '3/4 · Сверка со справочником KKS (3 240 поз.)...' },
+        { p: 100, text: '4/4 · Проверка Confidence Score (<85% -> HITL)...' }
+      ];
+
+      for (const st of stages) {
+        label.textContent = st.text;
+        pct.textContent = `${st.p}%`;
+        bar.style.width = `${st.p}%`;
+        await new Promise(r => setTimeout(r, 350));
+      }
+
+      const isPaks = text.includes('Пакш') || text.includes('МАГАТЭ') || text.includes('QA2');
+      const preset = isPaks ? tzPresets.paks : tzPresets.kursk;
+
+      box.classList.add('hidden');
+      btn.disabled = false;
+      btn.classList.remove('opacity-60');
+      renderAuditTable(preset.rows, preset.meta);
+      showToast('AI-аудит ТЗ завершён (Celery worker: OK)', 'success');
+    });
+
+    // UTF-8 BOM CSV Export
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      if (!currentAuditRows) return;
+      const header = ['Требование / Арматура', 'KKS-код', 'Confidence (%)', 'Статус верификации'];
+      const lines = [header, ...currentAuditRows.map(r => [
+        r.req,
+        r.kks,
+        String(r.confidence),
+        r.verified ? 'Подтверждено' : 'Требуется проверка HITL'
+      ])];
+      const csv = '\uFEFF' + lines.map(row => row.map(c => `"${String(c).replace(/"/g, '""')}"`).join(';')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `integra_ai_matrix_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Матрица выгружена в UTF-8 CSV', 'success');
+    });
+
+    // ENOVIA Pre-flight Validator Logic
+    const enoviaDesc = document.getElementById('enovia-desc');
+    const enoviaFile = document.getElementById('enovia-filename');
+    const docCheckboxes = document.querySelectorAll('.enovia-doc-cb');
+
+    function validateEnovia() {
+      // 1. Docs count
+      const checkedCount = Array.from(docCheckboxes).filter(cb => cb.checked).length;
+      const docsOk = checkedCount === 5;
+      const docsBadge = document.getElementById('enovia-docs-badge');
+      docsBadge.textContent = `${checkedCount} / 5`;
+      docsBadge.className = docsOk
+        ? 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700'
+        : 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+
+      // 2. License description
+      const descVal = enoviaDesc.value;
+      const descErrors = [];
+      if (descVal.length > 800) descErrors.push('Превышен лимит 800 символов');
+      if (/\r|\n/.test(descVal)) descErrors.push('Запрещены переносы строк (\\n)');
+      if (/["']/.test(descVal)) descErrors.push('Используйте только кавычки «ёлочки»');
+      const descOk = descErrors.length === 0 && descVal.trim().length > 0;
+
+      document.getElementById('enovia-char-count').textContent = `${descVal.length} / 800`;
+      document.getElementById('enovia-desc-errors').textContent = descErrors.join(' · ');
+      const descBadge = document.getElementById('enovia-desc-badge');
+      descBadge.textContent = descOk ? 'OK' : 'Ошибка';
+      descBadge.className = descOk
+        ? 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700'
+        : 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
+
+      // 3. Filename mask (e.g. ДО-12-101-1363.pdf, no dates like 14.05.2026)
+      const fileVal = enoviaFile.value.trim();
+      const maskRegex = /^[А-ЯЁA-Z]{2,4}-\d{2}-\d{3}-\d{4}\.pdf$/;
+      const fileOk = maskRegex.test(fileVal);
+      document.getElementById('enovia-file-errors').textContent = fileOk
+        ? ''
+        : 'Имя файла не соответствует маске регномера без даты (пример: ДО-12-101-1363.pdf)';
+      const fileBadge = document.getElementById('enovia-file-badge');
+      fileBadge.textContent = fileOk ? 'OK' : 'Ошибка';
+      fileBadge.className = fileOk
+        ? 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700'
+        : 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700';
+
+      // Overall
+      const overallOk = docsOk && descOk && fileOk;
+      const overallBadge = document.getElementById('enovia-overall-badge');
+      overallBadge.textContent = overallOk ? 'Готово к выгрузке (OK)' : 'Ошибка валидации';
+      overallBadge.className = overallOk
+        ? 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 border border-emerald-200'
+        : 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-700 border border-rose-200';
+    }
+
+    enoviaDesc.addEventListener('input', validateEnovia);
+    enoviaFile.addEventListener('input', validateEnovia);
+    docCheckboxes.forEach(cb => cb.addEventListener('change', validateEnovia));
+
+    document.getElementById('enovia-autofix-btn').addEventListener('click', () => {
+      // Fix description: remove line breaks, replace straight quotes with «ёлочки», trim to 800
+      let fixed = enoviaDesc.value
+        .replace(/\r?\n+/g, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .replace(/"([^"]*)"/g, '«$1»')
+        .replace(/'([^']*)'/g, '«$1»')
+        .trim();
+      if (fixed.length > 800) fixed = fixed.slice(0, 800);
+      enoviaDesc.value = fixed;
+
+      // Also clean date suffix from filename if present
+      const match = enoviaFile.value.match(/[А-ЯЁA-Z]{2,4}-\d{2}-\d{3}-\d{4}/);
+      if (match) {
+        enoviaFile.value = `${match[0]}.pdf`;
+      }
+
+      validateEnovia();
+      showToast('Auto-fix применён: кавычки «ёлочки», переносы удалены, маска файла очищена', 'success');
+    });
+
+    // =========================================================================
+    // TAB 3: СПРАВОЧНИК KKS
+    // =========================================================================
+    function renderKks() {
+      const q = document.getElementById('kks-search').value.trim().toLowerCase();
+      const typeF = document.getElementById('kks-type-filter').value;
+      const locF = document.getElementById('kks-loc-filter').value;
+      const stdF = document.getElementById('kks-std-filter').value;
+
+      const filtered = kksCatalog.filter(item => {
+        const matchQ = !q || item.code.toLowerCase().includes(q) || item.name.toLowerCase().includes(q) || item.dn.toLowerCase().includes(q);
+        const matchType = typeF === 'all' || item.type === typeF;
+        const matchLoc = locF === 'all' || item.pp719 === locF;
+        const matchStd = stdF === 'all' || item.standard === stdF;
+        return matchQ && matchType && matchLoc && matchStd;
+      });
+
+      const tbody = document.getElementById('kks-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-500">Позиции не найдены</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const locBadge = item.pp719 === 'Да'
+          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Да</span>`
+          : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">Нет</span>`;
+        const stdBadge = item.standard === 'НП-090-11 РФ'
+          ? `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">${item.standard}</span>`
+          : `<span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">${item.standard}</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3.5 px-4 font-mono text-xs font-semibold text-indigo-700">${item.code}</td>
+            <td class="py-3.5 px-4 font-medium text-slate-900">${item.name}</td>
+            <td class="py-3.5 px-3 text-xs text-slate-700">${item.dn}</td>
+            <td class="py-3.5 px-3 text-xs font-medium text-slate-700">${item.safety}</td>
+            <td class="py-3.5 px-3">${locBadge}</td>
+            <td class="py-3.5 px-4 text-right">${stdBadge}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    ['kks-search', 'kks-type-filter', 'kks-loc-filter', 'kks-std-filter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderKks);
+      document.getElementById(id).addEventListener('change', renderKks);
+    });
+
+    // =========================================================================
+    // TAB 4: MINI-SWAGGER INTERACTIVE RESPONSES
+    // =========================================================================
+    const apiMockResponses = {
+      'audit-spec': {
+        status: '202 Accepted · 19ms',
+        body: {
+          task_id: 'clry-8f42b9c0-e1a2',
+          status: 'QUEUED',
+          queue: 'llm_spec_audit',
+          detected_standard: 'НП-090-11',
+          hitl_threshold: 0.85
+        }
+      },
+      'preflight': {
+        status: '200 OK · 14ms',
+        body: {
+          valid: false,
+          mandatory_docs_checked: '3/5',
+          errors: [
+            { field: 'license_description', rule: 'no_line_breaks', status: 'FIXED_BY_AUTOFIX' },
+            { field: 'license_description', rule: 'guillemets_only', status: 'FIXED_BY_AUTOFIX' },
+            { field: 'filename', rule: 'strict_reg_mask_no_date', expected: 'ДО-12-101-1363.pdf' }
+          ]
+        }
+      },
+      'vksd': {
+        status: '200 OK · 24ms',
+        body: {
+          contract_id: 101,
+          object: 'Курская АЭС-2 (Блок №1)',
+          safety_class: 2,
+          standard: 'НП-090-11',
+          vk_sd_stage: 'Контролёр / Эксперт',
+          vk_sd_status: 'Доработка СД',
+          escalation_flag: 'Эскалация УНС / Письмо ЗГД',
+          daily_penalty_rub: 675000
+        }
+      },
+      'kks': {
+        status: '200 OK · 21ms',
+        body: {
+          total_found: 2,
+          items: [
+            { kks: '10LAA10AA001', name: 'Задвижка клиновая с электроприводом', safety: '2 класс · 2ОК', pp719: true, standard: 'НП-090-11 РФ' },
+            { kks: '20JND20AA005', name: 'Клапан обратный поворотный безударный', safety: '2 класс · QA2', pp719: false, standard: 'МАГАТЭ GS-R-3' }
+          ]
+        }
+      }
+    };
+
+    document.querySelectorAll('.try-api-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-endpoint');
+        const box = document.getElementById(`api-res-${key}`);
+        const res = apiMockResponses[key];
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="text-slate-400 mb-2">// HTTP ${res.status}</div><pre>${JSON.stringify(res.body, null, 2)}</pre>`;
+        showToast(`Выполнен тестовый запрос (${res.status})`, 'info');
+      });
+    });
+
+    // Initial Render
+    renderDashboard();
+    renderKks();
+    validateEnovia();
+  </script>
+</body>
+</html>
